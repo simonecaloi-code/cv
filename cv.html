@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simone Caloi — Curriculum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #faf9f6;
+    --bg-soft: #f2f0ea;
+    --ink: #1c1c1a;
+    --ink-muted: #6f6d66;
+    --ink-faint: #a6a49b;
+    --accent: #127267;
+    --accent-soft: #e4efec;
+    --line: #e3e1d9;
+    --serif: 'Fraunces', serif;
+    --sans: 'Inter', sans-serif;
+    --max: 720px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--accent-soft); color: var(--accent); }
+  a{ color: inherit; }
+
+  /* ---------- Top nav ---------- */
+  header.topnav{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(250,249,246,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 18px 28px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-name{
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .nav-links{
+    display:flex;
+    gap: 22px;
+    list-style:none;
+    overflow-x:auto;
+  }
+  .nav-links a{
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-decoration:none;
+    white-space:nowrap;
+    transition: color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{ color: var(--accent); }
+
+  @media (max-width: 640px){
+    .nav-inner{ flex-direction:column; align-items:flex-start; gap:10px; padding: 16px 22px;}
+    .nav-links{ width:100%; gap:16px; }
+  }
+
+  /* ---------- Layout ---------- */
+  main{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  @media (max-width: 640px){ main{ padding: 0 22px; } }
+
+  section{
+    padding: 88px 0 0 0;
+  }
+  section:last-of-type{ padding-bottom: 100px; }
+  @media (max-width: 640px){ section{ padding-top: 64px; } }
+
+  .kicker{
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .kicker .num{
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  h2{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 30px);
+    letter-spacing: -0.01em;
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+
+  p{
+    color: var(--ink-muted);
+    font-size: 16px;
+    max-width: 58ch;
+  }
+  p + p{ margin-top: 14px; }
+  strong{ color: var(--ink); font-weight: 600; }
+
+  hr.divider{
+    border: none;
+    border-top: 1px solid var(--line);
+    margin-top: 88px;
+  }
+  @media (max-width: 640px){ hr.divider{ margin-top: 64px; } }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding: 84px 0 0 0; position: relative; }
+  @media (max-width: 640px){ .hero{ padding-top: 56px; } }
+
+  .hero-blob{
+    position:absolute;
+    top: 10px;
+    right: -60px;
+    width: 260px;
+    height: 260px;
+    background: var(--accent-soft);
+    border-radius: 50% 45% 55% 50% / 50% 55% 45% 50%;
+    z-index: -1;
+  }
+  @media (max-width: 780px){ .hero-blob{ display:none; } }
+
+  .hero-eyebrow{
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-bottom: 20px;
+  }
+
+  .hero-name{
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(42px, 7vw, 66px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-role{
+    font-size: 17px;
+    color: var(--ink-muted);
+    margin-top: 20px;
+    max-width: 46ch;
+  }
+
+  .hero-tags{
+    display:flex; flex-wrap:wrap; gap: 10px;
+    margin-top: 32px;
+  }
+  .tag{
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 14px;
+  }
+
+  /* ---------- Competenze ---------- */
+  .skills-list{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 560px;
+  }
+  @media (max-width: 520px){ .skills-list{ grid-template-columns: 1fr; } }
+  .skill{
+    background: var(--bg-soft);
+    border-radius: 14px;
+    padding: 20px 20px;
+  }
+  .skill .v{ font-size: 15px; color: var(--ink); font-weight: 500; }
+
+  /* ---------- Progetti ---------- */
+  .project{
+    max-width: 560px;
+    padding: 24px 22px;
+    background: var(--bg-soft);
+    border-radius: 14px;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 16px;
+  }
+  .project-top{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .project-title{ font-weight: 600; font-size: 16px; color: var(--ink); }
+  .project-status{
+    font-size: 11.5px;
+    color: var(--accent);
+    white-space:nowrap;
+    background: rgba(15,111,100,0.08);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .project p{ margin-top: 10px; }
+  .project a.link{ display:inline-block; margin-top: 10px; font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- Lavoro ---------- */
+  .callout{
+    max-width: 560px;
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 20px;
+    margin-top: 22px;
+  }
+  .callout p{ color: var(--ink); margin:0; }
+
+  .constraints{ margin-top: 26px; display:flex; flex-direction:column; gap: 12px; max-width: 560px; }
+  .constraint-row{ display:flex; gap: 12px; font-size: 15px; color: var(--ink-muted); }
+  .constraint-row .mark{ color: var(--ink-faint); flex-shrink:0; }
+
+  /* ---------- Sport ---------- */
+  .stat-row{ display:flex; gap: 16px; flex-wrap:wrap; margin-top: 20px; }
+  .stat{ background: var(--bg-soft); border-radius: 14px; padding: 20px 26px; }
+  .stat .num{ font-family: var(--serif); font-weight:500; font-size: 40px; color: var(--accent); }
+  .stat .label{ font-size: 12.5px; color: var(--ink-faint); margin-top: 6px; }
+
+  /* ---------- Contatti ---------- */
+  .contact-list{ display:flex; flex-direction:column; gap: 12px; max-width: 560px; }
+  .contact-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 22px;
+    background: var(--bg-soft);
+    border-radius: 14px;
+    text-decoration:none;
+    transition: background .15s ease;
+  }
+  .contact-row:hover{ background: var(--accent-soft); }
+  .contact-row .k{ font-size: 13px; color: var(--ink-faint); }
+  .contact-row .v{ font-size: 15px; color: var(--ink); font-weight: 500; }
+  .contact-row .arrow{ color: var(--ink-faint); transition: transform .15s ease; }
+  .contact-row:hover .v{ color: var(--accent); }
+  .contact-row:hover .arrow{ transform: translateX(3px); color: var(--accent); }
+
+  footer{
+    padding: 40px 0 60px 0;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="nav-inner">
+    <div class="nav-name">Simone Caloi</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#chi-sono" data-target="chi-sono">Chi sono</a></li>
+      <li><a href="#competenze" data-target="competenze">Competenze</a></li>
+      <li><a href="#progetti" data-target="progetti">Progetti</a></li>
+      <li><a href="#lavoro" data-target="lavoro">Obiettivo</a></li>
+      <li><a href="#sport" data-target="sport">Sport</a></li>
+      <li><a href="#contatti" data-target="contatti">Contatti</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="hero">
+    <div class="hero-blob" aria-hidden="true"></div>
+    <div class="hero-eyebrow">Curriculum — aggiornato luglio 2026</div>
+    <h1 class="hero-name">Simone Caloi</h1>
+    <p class="hero-role">Sviluppatore web e studente di Informatica. Costruisco siti curati nei dettagli, dalla struttura alla presentazione.</p>
+    <div class="hero-tags">
+      <span class="tag">Nato il 6 novembre 2008</span>
+      <span class="tag">ITIS Erasmo da Rotterdam, Bollate</span>
+      <span class="tag">Smart working</span>
+    </div>
+  </section>
+
+  <section id="chi-sono">
+    <div class="kicker"><span class="num">01</span>Chi sono</div>
+    <h2>Un po' di contesto</h2>
+    <p>Mi chiamo <strong>Simone Caloi</strong> e studio Informatica all'Istituto <strong>Erasmo da Rotterdam</strong> di Bollate. Sono ancora studente, ma nel tempo libero costruisco siti web: è la cosa che mi riesce meglio e che mi piace fare di più.</p>
+    <p>Mi piace lavorare in autonomia, capire come sono fatte le cose e migliorarle passo dopo passo, più che ripartire sempre da zero.</p>
+  </section>
+
+  <hr class="divider">
+
+  <section id="competenze">
+    <div class="kicker"><span class="num">02</span>Competenze</div>
+    <h2>Cosa so fare</h2>
+    <div class="skills-list">
+      <div class="skill"><div class="v">Costruzione di siti web</div></div>
+      <div class="skill"><div class="v">Ristrutturazione siti esistenti</div></div>
+      <div class="skill"><div class="v">Miglioramento incrementale</div></div>
+      <div class="skill"><div class="v">Lavoro autonomo, da remoto</div></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="progetti">
+    <div class="kicker"><span class="num">03</span>Progetti</div>
+    <h2>Cosa ho realizzato</h2>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-title">Sito web — A.S.S.T. Rhodense</div>
+        <div class="project-status">pubblicazione parziale in corso</div>
+      </div>
+      <p>Ho lavorato alla ristrutturazione del sito web dell'A.S.S.T. Rhodense, l'azienda socio-sanitaria territoriale. Alcune sezioni sono già online, altre sono ancora in fase di pubblicazione.</p>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-title">Capolavoro di 4° anno — PCTO</div>
+        <div class="project-status">online</div>
+      </div>
+      <p>Il sito web che ho creato come capolavoro del quarto anno di scuola, nell'ambito del percorso PCTO.</p>
+      <a class="link" href="https://simonecaloi-code.github.io/pcto/" target="_blank" rel="noopener">simonecaloi-code.github.io/pcto</a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="lavoro">
+    <div class="kicker"><span class="num">04</span>Obiettivo</div>
+    <h2>Cosa cerco</h2>
+    <p>Sono alla ricerca di un'opportunità in <strong>smart working</strong> nella creazione e manutenzione di siti web.</p>
+    <div class="callout">
+      <p>Essendo ancora studente, per me è difficile raggiungere fisicamente un posto di lavoro: per questo il lavoro da remoto è la soluzione più adatta alla mia situazione attuale.</p>
+    </div>
+    <div class="constraints">
+      <div class="constraint-row"><span class="mark">—</span> Non ho ancora la patente, ma sono già iscritto in autoscuola.</div>
+      <div class="constraint-row"><span class="mark">—</span> Piena disponibilità per attività da remoto, compatibile con gli orari scolastici.</div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="sport">
+    <div class="kicker"><span class="num">05</span>Fuori dallo schermo</div>
+    <h2>Nella vita privata</h2>
+    <p>Pratico <strong>calcio</strong> da 9 anni, ed è una parte importante della mia vita. Ho maturato anche esperienza come <strong>allenatore</strong>, un ruolo che mi ha insegnato responsabilità e lavoro di squadra — qualità che porto anche nel modo in cui lavoro.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="num">9</div><div class="label">anni di calcio</div></div>
+      <div class="stat"><div class="num">1</div><div class="label">esperienza da allenatore</div></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section id="contatti">
+    <div class="kicker"><span class="num">06</span>Contatti</div>
+    <h2>Parliamone</h2>
+    <p>Sono raggiungibile per proposte di collaborazione o colloqui, anche completamente da remoto.</p>
+    <div class="contact-list">
+      <a class="contact-row" href="mailto:simone.caloi.10@gmail.com">
+        <div><div class="k">Email</div><div class="v">simone.caloi.10@gmail.com</div></div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="contact-row" href="https://www.linkedin.com/in/simone-undefined-47b658421/?skipRedirect=true" target="_blank" rel="noopener">
+        <div><div class="k">LinkedIn</div><div class="v">https://www.linkedin.com/in/simone-undefined-47b658421/?skipRedirect=true</div></div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>Simone Caloi — curriculum</footer>
+</main>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(link.dataset.target);
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navLinks.forEach(l => l.classList.remove('active'));
+        const match = document.querySelector('.nav-links a[data-target="' + entry.target.id + '"]');
+        if(match){ match.classList.add('active'); }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
